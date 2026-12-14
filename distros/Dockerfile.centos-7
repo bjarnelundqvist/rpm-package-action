@@ -1,0 +1,21 @@
+
+FROM centos:7.9.2009
+
+# Use archived CentOS repositories
+RUN sed -i \
+    -e 's|mirror.centos.org|vault.centos.org|g' \
+    -e 's|^#baseurl=|baseurl=|g' \
+    -e 's|^mirrorlist=|#mirrorlist=|g' \
+    /etc/yum.repos.d/CentOS-Base.repo
+
+RUN yum clean all && \
+    yum makecache && \
+    yum install -y \
+      rpm-build \
+      rpmdevtools \
+      gcc \
+      make \
+      git \
+      tar \
+      gzip
+
