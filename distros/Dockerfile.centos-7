@@ -17,5 +17,10 @@ RUN yum clean all && \
       make \
       git \
       tar \
-      gzip
+      gzip \
+      yum-utils
 
+
+COPY entrypoint.sh /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
